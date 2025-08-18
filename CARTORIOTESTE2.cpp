@@ -29,6 +29,7 @@ int registro() //função responsavel por cadastrar os usuários no sistema
 	
 	FILE *file; //cria o arquivo
 	file = fopen(arquivo, "w"); //Abre o arquivo para escrita (write)
+	system("cls");
 	
 	if(file == NULL)
 	{
@@ -62,6 +63,7 @@ int consulta()//função responsável por abrir o arquivo CPF e lê-los.
 	{
 		printf("\n Não foi possivel abrir o arquivo!\n\n");
 		system("pause");
+		system("cls");
 		return 0;
 	}
 	
@@ -93,7 +95,9 @@ int consulta()//função responsável por abrir o arquivo CPF e lê-los.
 	
 	fclose(file);//fechar arquivo
 	system("pause");
+	system("cls");
 	return 0;
+	
 	
 }
 
@@ -119,54 +123,70 @@ int deletar()
 		printf("\t Esse CPF não existe!\n\n");
 		system("pause");
 	}
+	system("cls");
 }
 
 int main()
-{
-	int opcao = 0;
-	while (1)
 	{
-		
-		system("cls");
-		
-		setlocale(LC_ALL, "Portuguese"); //Definindo linguagem
+	int opcao = 0;
+	int laco = 1;
+	char senhadigitada[10]="a";
 	
-		printf(" ### Cartório da EBAC ###\n\n"); //Início do menu
-		printf("Escolha a opção desejada do menu:\n\n");
-		printf("\t1 - Registrar nomes\n");
-		printf("\t2 - Consultar nomes\n");
-		printf("\t3 - Deletar nomes\n"); 
-		printf("\t4 - Sair do menu\n\n");
-		printf("Opção:"); //Fim do menu
+	printf(" ### Cartório da EBAC ###\n\n");
+	printf("Login de administrador!\n\nDigite a sua senha:");
+	scanf("%s",senhadigitada);
+	system("cls");
 	
-		scanf("%d", &opcao); //Armazenamento da escolha de usuário
-	
-	system("cls");//responsavel por limpar a tela
-	
-	switch(opcao) //inicio da seleção
+	if(strcmp(senhadigitada, "admin")==0)
+	{
+		for(laco=1;laco=1;)
 		{
-			//opções numeradas de 1 à 3.
-		case 1:
-		registro();//chamada de funções
-		break;
 		
-		case 2:
-		consulta();
-		break;
-		
-		case 3:
-		deletar();
-		break;
-		
-		case 4: 
-		printf("obrigado por utilizar o sistema!");
-		return 0;
-		
-		default:
-		printf("Opção indisponível!\n\n");
-		system("pause");
-		break;
-		} //fim da seleção
-	}
+			setlocale(LC_ALL, "Portuguese"); //Definindo linguagem
 	
+			printf(" ### Cartório da EBAC ###\n\n"); //Início do menu
+			printf("Escolha a opção desejada do menu:\n\n");
+			printf("\t1 - Registrar nomes\n");
+			printf("\t2 - Consultar nomes\n");
+			printf("\t3 - Deletar nomes\n"); 
+			printf("\t4 - Sair do menu\n\n");
+			printf("Opção:"); //Fim do menu
+	
+			scanf("%d", &opcao); //Armazenamento da escolha de usuário
+	
+			system("cls");//responsavel por limpar a tela
+	
+			switch(opcao) //inicio da seleção
+			{
+				//opções numeradas de 1 à 3.
+				case 1:
+				registro();//chamada de funções
+				break;
+		
+				case 2:
+				consulta();
+				break;
+		
+				case 3:
+				deletar();
+				break;
+		
+				case 4: 
+				printf("obrigado por utilizar o sistema!");
+				return 0;
+		
+				default:
+				printf("Opção indisponível!\n\n");
+				system("pause");
+				break;
+				system("cls");
+			} //fim da seleção
+		
+		}
+	
+	}
+	else
+	
+		printf("Senha incorreta!\n");
+		
 }
